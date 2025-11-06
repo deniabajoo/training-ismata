@@ -95,6 +95,7 @@ class TrainingSession(models.Model):
     color = fields.Integer('Color Index', default=0)
     level = fields.Selection(string='Tingkatan', related='course_id.level')
     state = fields.Selection([('draft', 'Draft'), ('open', 'Open'), ('done', 'Done')], string='Status', readonly=True, default='draft')
+    description = fields.Text(string='Keterangan')
  
     def action_confirm(self):
         self.write({'state': 'open'})
